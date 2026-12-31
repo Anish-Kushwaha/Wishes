@@ -126,6 +126,21 @@ musicToggle.addEventListener('click',function(){
   else musicPlayer.playVideo();
 });
 
+// Any tap/click on the page can start the music. The music button itself
+// is excluded so its play/pause action is not accidentally triggered twice.
+document.addEventListener('click',function(event){
+  if(event.target.closest('#musicToggle'))return;
+  if(musicPlaying)return;
+  if(musicReady&&musicPlayer){
+    musicPlayer.playVideo();
+  }else{
+    musicFrame.contentWindow.postMessage(
+      JSON.stringify({event:'command',func:'playVideo',args:[]}),
+      '*'
+    );
+  }
+});
+
 const button=document.getElementById('openLetter');
 const letter=document.getElementById('letter');
 button.addEventListener('click',()=>{const opened=letter.classList.toggle('show');button.setAttribute('aria-expanded',String(opened));button.textContent=opened?'Close your letter ♡':'Open your New Year letter ♡';});
